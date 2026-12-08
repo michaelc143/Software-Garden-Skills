@@ -9,7 +9,7 @@ from pathlib import Path
 
 from validate_plugin import parse_frontmatter
 
-REF_RE = re.compile(r"\b([a-z]+-[a-z-]+|[a-z]+_[a-z_]+)\b")
+REF_RE = re.compile(r"\b([a-z][a-z0-9_-]*)\b")
 
 
 def collect_components(root: Path) -> tuple[dict[str, str], dict[str, str], list[tuple[str, str]]]:
@@ -26,7 +26,11 @@ def collect_components(root: Path) -> tuple[dict[str, str], dict[str, str], list
                 fm, body = parsed
                 name = fm.get("name", skill_md.parent.name)
                 skills[name] = fm.get("description", "")
-                bodies[name] = body
+                ref_texts = [
+                    p.read_text(encoding="utf-8")
+                    for p in sorted((skill_md.parent / "references").rglob("*.md"))
+                ] if (skill_md.parent / "references").is_dir() else []
+                bodies[name] = "\n".join([body, *ref_texts])
 
     agents_dir = root / "agents"
     if agents_dir.is_dir():

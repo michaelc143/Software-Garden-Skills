@@ -1,15 +1,15 @@
 {
   "name": "software-garden",
   "displayName": "Software Garden Skills",
-  "version": "0.1.0",
-  "description": "Cultivate your codebase like a garden: structured engineering workflows, deep investigation, TDD guardrails, and code-pruning skills with deterministic verification.",
+  "version": "0.2.0",
+  "description": "Cultivate your codebase like a garden: routed engineering playbooks, characterization refactors, blast-radius proofs, rubric-diversified panel reviews, and measured deterministic evals.",
   "repository": {
     "type": "git",
     "url": "https://github.com/michaelcorbishley/Software-Garden-Skills"
   },
   "suggestedPrompts": [
-    "Use garden-mode to fix this bug with a failing test and verified proof",
-    "Trace how this module works end-to-end using deep-root before we change it",
-    "Audit my recent diff with prune-weeds to remove dead code and bloat"
+    "Use garden-mode to route this task to a playbook and execute it with verified proof",
+    "Scaffold a project-local verify-<app> skill using greenhouse",
+    "Run a rubric-diversified panel review on my diff with garden_pruner, frost_reviewer, and spec_reviewer"
   ]
 }

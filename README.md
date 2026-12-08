@@ -1,41 +1,44 @@
 # 🌱 Software Garden Skills
 
-**Software Garden Skills** (`software-garden`) is a modular Antigravity plugin of agent skills, subagents, rules, and deterministic guardrails designed to help AI coding agents tend, prune, and grow healthy codebases.
-
-Built natively for **Google Antigravity** (while remaining portable via the open `SKILL.md` standard), this repository treats software engineering as continuous gardening—combining structured workflows with executable verification so agents pull "weeds" (dead code, anti-patterns, regressions) while keeping the codebase as the single source of truth.
+**Software Garden Skills** (`software-garden`) is an Antigravity plugin of `SKILL.md` skills, read-only review subagents, always-on rules, and zero-dependency Python verification scripts designed to make coding agents measurably more deterministic.
 
 ## ✨ Core Principles
 
 - **Codebase as the Source of Truth:** Skills rely on live symbol tracing, type definitions, and existing test harnesses rather than stale documentation.
-- **Deterministic Guardrails:** Every creative or refactoring workflow is paired with automated verification (linters, type checking, and TDD) to prevent hallucinations and regressions.
-- **Lean Context Windows:** Modular skill routing and progressive disclosure keep agent context focused only on the tools and APIs needed for the task at hand.
-- **Agent-Agnostic Portability:** Built on the open `SKILL.md` standard so skills work natively as an Antigravity plugin or drop cleanly into `.agents/skills/`, `.github/skills/`, or `.claude/skills/`.
+- **Playbook Routing & Verbatim Checklists:** `garden-mode` routes requests to a dedicated playbook (`bug-fix`, `feature`, `refactor`, `investigation`) or `ask` when ambiguous, copying every step verbatim and requiring written reasons for any skipped step.
+- **Prove It Works:** Every fix, refactor, or blast-radius check requires observed command output run after the final edit.
+- **Lean Context Windows:** Every `SKILL.md` body stays under 150 lines; detailed playbooks and templates live in `references/` and load on demand.
 
 ## 🧰 What's Inside
 
 - **`plugin.json`** — Antigravity plugin manifest (`software-garden`) with starter prompts.
-- **`rules/AGENTS.md`** — Always-on engineering guardrails (source-of-truth grounding, prove-it-works verification, minimal diffs, anti-slop).
+- **`rules/AGENTS.md`** — Always-on guardrails (source-of-truth grounding, prove-it-works verification, checkable `"done means..."` thresholds for unattended runs, minimal diffs, anti-slop).
 - **`skills/`** — Self-contained `SKILL.md` modules:
-  - `garden-mode` — Central workflow orchestrator from framing the contract to verified proof.
-  - `deep-root` — Deep codebase investigation (`how`/`why`) with `file:line` traces.
-  - `tdd-sprout` — API-grounded, test-first implementation (Red → Green → Refactor).
-  - `prune-weeds` — Dead code, duplication, and AI-bloat removal.
-  - `interrogate-plan` — Adversarial design & edge-case review before coding.
-- **`agents/`** — Specialized subagents:
-  - `garden_pruner` — Senior diff & code-quality reviewer.
+  - `garden-mode` — Playbook router (`bug-fix`, `feature`, `refactor`, `investigation`, `ask`) with verbatim checklist enforcement.
+  - `greenhouse` — Generates and maintains project-local `.agents/skills/verify-<app>/SKILL.md` runtime checks (never weakens checks to hide bugs).
+  - `transplant` — Behavior-preserving refactor/deletion playbook requiring a baseline characterization test, snapshot, or equivalence script before edits.
+  - `frost-check` — Blast-radius skill that enumerates external consumers and proves safety by running real code; gates "dead code" claims.
+  - `deep-root` — Read-only `how`/`why` investigation with `file:line` traces.
+  - `tdd-sprout` — Test-first implementation (Red → Green → Refactor).
+  - `prune-weeds` — Dead code, duplication, and anti-slop pruning gated on `transplant` and `frost-check`.
+  - `interrogate-plan` — Adversarial design review with caller-first interface sketching.
+  - `field-notes` — Append-only TSV decision log (`time`, `phase`, `decision`, `reason`, `evidence`, `result`) and unattended `"done means..."` contract.
+  - `compost` — Blameless post-task review sorting proposed skill/rule edits into `accepted`, `rejected`, and `backlog` (requires explicit user approval).
+  - `handoff` — Atomic-boundary pause/resume workflow backed by git branch state and `field-notes.tsv`.
+- **`agents/`** — Read-only specialized subagents (never edit files):
+  - `garden_pruner` — Panel review lead & code-quality reviewer sorting findings into `Act On`, `Consider`, `Noted`, and visible `Dismissed`.
+  - `frost_reviewer` — Blast-radius, external caller, and invariant reviewer.
+  - `spec_reviewer` — Requirements fidelity and verification-evidence reviewer.
   - `root_investigator` — Read-only codebase archaeologist.
 - **`scripts/`** — Zero-dependency Python tooling:
   - `validate_plugin.py` — Validates `plugin.json`, `rules/AGENTS.md`, `skills/*/SKILL.md`, `agents/*.md`, and relative links.
-  - `skill_graph.py` — Generates a Mermaid dependency graph of skills and subagents.
+  - `eval_playbooks.py` — Runs 32 routing fixture checks (including ambiguous `ask` cases), playbook checklist/evidence checks, `SKILL.md` line/trigger checks, and 5 planted-defect mutation tests in an isolated temp directory.
+  - `skill_graph.py` — Generates a Mermaid dependency graph of skills, references, and subagents.
 
 ## 🚀 Quick Start
 
-### Install as an Antigravity Plugin
-
-Link or copy this repository into your global Antigravity plugins directory (or your project's `.agents/plugins/`):
-
 ```bash
-# Global install (symlink for live local development)
+# Global Antigravity plugin install (symlink for local development)
 ln -s "$(pwd)" ~/.gemini/config/plugins/software-garden
 
 # Or project-scoped install
@@ -43,22 +46,16 @@ mkdir -p your-repo/.agents/plugins
 cp -r . your-repo/.agents/plugins/software-garden
 ```
 
-### Use Individual Skills (Portable `SKILL.md`)
+## ✅ Verification & Evals
+
+Clone the repo and run one command to validate structure, routing accuracy, playbook invariants, and mutation detection:
 
 ```bash
-# For Antigravity / generic .agents workspaces
-cp -r skills/<skill-name> your-repo/.agents/skills/
-
-# For GitHub Copilot / Claude Code
-cp -r skills/<skill-name> your-repo/.github/skills/
-cp -r skills/<skill-name> your-repo/.claude/skills/
-```
-
-## ✅ Validation
-
-Run the zero-dependency plugin validator and skill graph generator:
-
-```bash
-python3 scripts/validate_plugin.py
+python3 scripts/validate_plugin.py && python3 scripts/eval_playbooks.py
 python3 scripts/skill_graph.py
 ```
+
+## 🔍 Antigravity vs. `pstack` Notes
+
+- **Subagent model diversity:** Antigravity `agents/*.md` does not support per-role model IDs (`invoke_subagent` accepts only `inherit`, `flash_lite`, `flash`, or `pro` at call time), so panel review diversifies by **rubric** (`garden_pruner`, `frost_reviewer`, `spec_reviewer`).
+- **Unattended runs:** Antigravity uses `/goal` and `/schedule` rather than Cursor's `/loop`; `field-notes` and `rules/AGENTS.md` anchor unattended runs to those mechanisms.
