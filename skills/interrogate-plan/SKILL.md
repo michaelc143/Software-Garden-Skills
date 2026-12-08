@@ -21,7 +21,10 @@ Challenge assumptions and surface failure modes *before* writing code.
    - What happens on empty inputs, null/undefined values, concurrent writes, retries, or partial failures?
    - Does this break backwards compatibility for existing callers, schemas, or CLI flags?
 
-3. **Simplicity & Scope**
+3. **Caller-First Design & Simplicity**
+   - Sketch types, return shapes, and function signatures from the **caller's** side first.
+   - If using the sketched API requires repeated awkwardness, extra flags, or adapters,
+     **scrap the sketch** and redesign the boundary instead of patching around it.
    - Can the design be cut in half without losing the core requirement?
    - Which existing files and helpers should be reused instead of creating new ones?
 
