@@ -1,45 +1,47 @@
 ---
 name: garden-mode
 description: >-
-  Central engineering orchestrator for Antigravity. Use when the
-  user asks for "garden-mode", wants end-to-end rigorous execution on a bug fix,
-  feature, or refactor, or wants a task driven from investigation through verified proof.
+  Central engineering orchestrator for Antigravity. Use when the user asks for
+  "garden-mode", wants end-to-end execution on a bug fix, feature, refactor, or
+  codebase investigation, or wants a task driven from contract framing through
+  verified proof. Do NOT use for simple one-line questions, pure documentation
+  lookups, or when the user explicitly requests a single standalone skill directly.
 ---
 
 # Garden Mode
 
-Drive the task from a crisp problem statement to **verified proof** using the right
-Software Garden workflow track—never ad-hoc guessing.
+Drive every engineering task from an explicit contract to **verified proof** by
+routing to a structured playbook—never ad-hoc guessing.
 
-## Step 1: Frame the Contract
+## Step 1: Route to a Playbook (or Ask)
 
-Before touching any file, define four items:
+Classify the request into exactly one route:
 
-1. **Goal**: What is broken, missing, or needs pruning?
-2. **Track**: Route to the matching workflow:
-   - **Understand / Trace** -> follow [deep-root](../deep-root/SKILL.md)
-   - **Design / Risk Review** -> follow [interrogate-plan](../interrogate-plan/SKILL.md)
-   - **Bug Fix / Feature** -> follow [tdd-sprout](../tdd-sprout/SKILL.md)
-   - **Cleanup / Refactor** -> follow [prune-weeds](../prune-weeds/SKILL.md)
-3. **Done Check**: An objective pass/fail condition (e.g., failing test passes, type-check exits 0, build succeeds).
-4. **Proof Required**: The exact command output or test log that proves the Done Check after the final edit.
+| Route | Intent Signals | Playbook to Load |
+| :--- | :--- | :--- |
+| `bug-fix` | Broken behavior, error, regression, failing test, unexpected output | [bug-fix.md](./references/playbooks/bug-fix.md) |
+| `feature` | New capability, endpoint, flag, UI behavior, or requirement | [feature.md](./references/playbooks/feature.md) |
+| `refactor` | Restructure, rename, extract, simplify, or delete code without changing behavior | [refactor.md](./references/playbooks/refactor.md) |
+| `investigation` | How/why question, trace execution, root-cause analysis without editing | [investigation.md](./references/playbooks/investigation.md) |
+| `ask` | Ambiguous goal, missing target, or conflicting constraints | Ask the user before loading a playbook |
 
-If the goal or constraints are ambiguous and would force a risky assumption, ask the user before proceeding.
+If the request matches `ask` (for example, "fix it", "clean this up" with no target,
+or unclear whether behavior should change), ask a clarifying question and stop.
 
-## Step 2: Investigate Before Editing
+## Step 2: Load Playbook & Copy Checklist Verbatim
 
-- Read the relevant symbols, types, and call sites in the live codebase first.
-- For broad or unfamiliar modules, delegate read-only tracing to `root_investigator` or follow `deep-root`.
-- Attack the premise: confirm the issue isn't already handled or caused by a simpler upstream invariant.
+1. Read **only** the selected file under `references/playbooks/` (progressive disclosure).
+2. Copy every numbered checklist step from that playbook **verbatim** into `update_steps`.
+3. **Never drop a step.** If a step genuinely does not apply, keep it in the list,
+   mark it `skipped`, and state the written reason in your update.
+4. For unattended runs (`/goal` or `/schedule`), record a checkable `"done means..."`
+   threshold and log decisions via `field-notes`.
 
 ## Step 3: Execute with Guardrails
 
-- Keep diffs minimal and localized; reuse existing repo helpers and patterns.
-- For code changes, write or update a test first (`tdd-sprout`), observe it fail for the right reason, then implement the minimal fix.
-- Track multi-step work with `update_steps` so progress stays visible and ordered.
-
-## Step 4: Prune & Verify
-
-1. Inspect `git diff` (or delegate to `garden_pruner`) to strip dead code, unused imports, filler comments, and duplicated logic.
-2. Run the project's verification commands (tests, linter, type-checker, build) **after the final edit**.
-3. Report only directly observed results: exact commands run, pass/fail counts, and any remaining gaps.
+- Keep diffs minimal and localized; reuse existing helpers and patterns.
+- Do not mark any step `done` without its required **evidence** (file:line trace,
+  test failure/pass log, or command output observed after the final edit).
+- Before finishing code changes, run [prune-weeds](../prune-weeds/SKILL.md) (or
+  delegate to `garden_pruner`) and `frost-check` when
+  callers or boundaries outside the diff could be affected.
