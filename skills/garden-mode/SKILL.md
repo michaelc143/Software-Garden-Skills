@@ -35,7 +35,7 @@ or unclear whether behavior should change), ask a clarifying question and stop.
 3. **Never drop a step.** If a step genuinely does not apply, keep it in the list,
    mark it `skipped`, and state the written reason in your update.
 4. For unattended runs (`/goal` or `/schedule`), record a checkable `"done means..."`
-   threshold and log decisions via `field-notes`.
+   threshold and log decisions via [field-notes](../field-notes/SKILL.md).
 
 ## Step 3: Execute with Guardrails
 
