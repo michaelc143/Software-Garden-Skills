@@ -4,6 +4,7 @@ description: >-
   API-grounded, test-driven implementation skill. Use when fixing a bug or adding
   a feature so that live types and existing test harnesses are checked first, a
   failing test is observed before the fix, and all checks pass after the final edit.
+  Do NOT use for read-only investigations (use deep-root) or pure refactors (use transplant).
 ---
 
 # TDD Sprout

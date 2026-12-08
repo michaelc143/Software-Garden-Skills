@@ -4,6 +4,7 @@ description: >-
   Code quality, dead-code removal, and anti-slop pruning skill. Use when the user
   asks to clean up a diff, remove dead code or AI bloat, simplify over-engineered
   abstractions, or audit pending changes before commit or PR.
+  Do NOT use to add new features or rewrite untested modules without characterization tests.
 ---
 
 # Prune Weeds

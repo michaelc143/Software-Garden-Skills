@@ -4,6 +4,7 @@ description: >-
   Adversarial design and specification review skill. Use before implementing a
   non-trivial feature, migration, or architectural change to attack the premise,
   surface hidden edge cases, and lock down verification criteria.
+  Do NOT use for trivial one-line fixes or pure codebase tracing (use deep-root).
 ---
 
 # Interrogate Plan
