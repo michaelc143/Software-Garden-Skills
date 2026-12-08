@@ -28,7 +28,8 @@ Remove dead code, redundant abstractions, and filler without changing intended b
 2. **Prune Methodically**
    - Follow [transplant](../transplant/SKILL.md): capture a passing baseline (existing
      tests or a characterization check) **before** deleting or inlining any code.
-   - Check every symbol's callers with `rg -n` before deleting or inlining it.
+   - Gate every "dead code" claim on [frost-check](../frost-check/SKILL.md): verify
+     zero static, dynamic, config, or test callers and prove removal is safe with real code.
    - Preserve existing docstrings and comments that document public APIs or non-obvious invariants.
 
 3. **Verify Zero Regressions**

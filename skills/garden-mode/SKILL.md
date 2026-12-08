@@ -43,5 +43,5 @@ or unclear whether behavior should change), ask a clarifying question and stop.
 - Do not mark any step `done` without its required **evidence** (file:line trace,
   test failure/pass log, or command output observed after the final edit).
 - Before finishing code changes, run [prune-weeds](../prune-weeds/SKILL.md) (or
-  delegate to `garden_pruner`) and `frost-check` when
+  delegate to `garden_pruner`) and [frost-check](../frost-check/SKILL.md) when
   callers or boundaries outside the diff could be affected.
