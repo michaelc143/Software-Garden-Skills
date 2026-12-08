@@ -1,0 +1,15 @@
+{
+  "name": "software-garden",
+  "displayName": "Software Garden Skills",
+  "version": "0.1.0",
+  "description": "Cultivate your codebase like a garden: structured engineering workflows, deep investigation, TDD guardrails, and code-pruning skills with deterministic verification.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/michaelcorbishley/Software-Garden-Skills"
+  },
+  "suggestedPrompts": [
+    "Use garden-mode to fix this bug with a failing test and verified proof",
+    "Trace how this module works end-to-end using deep-root before we change it",
+    "Audit my recent diff with prune-weeds to remove dead code and bloat"
+  ]
+}
