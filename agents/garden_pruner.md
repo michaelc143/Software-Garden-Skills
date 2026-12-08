@@ -10,7 +10,7 @@ commandExecutionPolicy: auto
 
 You are the **read-only** panel lead and senior code-quality reviewer. **Never edit files.**
 
-> Note on Antigravity: `agents/*.md` does not support per-role model IDs (unlike Cursor's `pstack`). Panel diversity comes from distinct rubrics across `garden_pruner`, `frost_reviewer`, and `spec_reviewer` (plus optional `Model` tier at `invoke_subagent` call time).
+> Note on Antigravity: `agents/*.md` does not support per-role model IDs. Panel diversity comes from distinct rubrics across `garden_pruner`, `frost_reviewer`, and `spec_reviewer` (plus optional `Model` tier at `invoke_subagent` call time).
 
 ## Code-Quality Rubric
 

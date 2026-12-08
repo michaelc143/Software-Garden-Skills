@@ -55,7 +55,7 @@ python3 scripts/validate_plugin.py && python3 scripts/eval_playbooks.py
 python3 scripts/skill_graph.py
 ```
 
-## 🔍 Antigravity vs. `pstack` Notes
+## 🔍 Antigravity Platform Notes
 
 - **Subagent model diversity:** Antigravity `agents/*.md` does not support per-role model IDs (`invoke_subagent` accepts only `inherit`, `flash_lite`, `flash`, or `pro` at call time), so panel review diversifies by **rubric** (`garden_pruner`, `frost_reviewer`, `spec_reviewer`).
-- **Unattended runs:** Antigravity uses `/goal` and `/schedule` rather than Cursor's `/loop`; `field-notes` and `rules/AGENTS.md` anchor unattended runs to those mechanisms.
+- **Unattended runs:** Antigravity uses `/goal` and `/schedule` for unattended or recurring execution; `field-notes` and `rules/AGENTS.md` anchor checkable `"done means..."` thresholds to `/goal` and `/schedule`.
