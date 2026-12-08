@@ -26,6 +26,8 @@ Remove dead code, redundant abstractions, and filler without changing intended b
    - Do not prune unrelated files outside the requested scope.
 
 2. **Prune Methodically**
+   - Follow [transplant](../transplant/SKILL.md): capture a passing baseline (existing
+     tests or a characterization check) **before** deleting or inlining any code.
    - Check every symbol's callers with `rg -n` before deleting or inlining it.
    - Preserve existing docstrings and comments that document public APIs or non-obvious invariants.
 
